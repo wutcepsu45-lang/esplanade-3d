@@ -72,7 +72,7 @@ td a{color:var(--accent)}
 #gantt .bar{cursor:pointer}
 #gantt .bar:hover rect,#gantt .bar:focus rect{stroke:var(--fg);stroke-width:1.5}
 </style></head><body>
-<nav><b>Pile wall Esplanade</b><a class="on" href="report.html?v=1796110642">รายงาน</a><a href="drawings.html?v=1796110642">แบบ</a><a href="sim.html?v=1796110642">จำลอง BP06</a><a href="index.html?v=1796110642">3D</a></nav>
+<nav><b>Pile wall Esplanade</b><a class="on" href="report.html?v=1796110662">รายงาน</a><a href="drawings.html?v=1796110662">แบบ</a><a href="sim.html?v=1796110662">จำลอง BP06</a><a href="index.html?v=1796110662">3D</a></nav>
 <main>
   <header><h1>รายงานงานเจาะ Bored pile Ø500 · BP1–BP100</h1><div class="sub">MRT Orange Line West · Basement Esplanade (Top supermarket / Food court / Restaurant) · ข้อมูลถึง 01.12.2026 · พื้น Basement จริง +97.519 mRL · หัวเข็ม +97.170 / ปลาย +81.170 ตามแบบ</div></header>
 
@@ -119,7 +119,7 @@ td a{color:var(--accent)}
         <li>ส่ง RFI รวมประเด็น: สิ่งกีดขวางใต้คาน, ระดับอ้างอิงต่าง 0.151 ม., ความยาวเข็ม 15 / 16 ม.</li>
       </ul>
       <h2 style="margin-top:14px">เอกสาร</h2>
-      <ul><li><a href="reports/Section.html?v=1796110642">รูปตัดตามแนว Pile wall BP1–BP100</a></li><li><a href="index.html?v=1796110642">โมเดล 3D หมุนดูได้</a></li></ul>
+      <ul><li><a href="reports/Section.html?v=1796110662">รูปตัดตามแนว Pile wall BP1–BP100</a></li><li><a href="index.html?v=1796110662">โมเดล 3D หมุนดูได้</a></li></ul>
     </div>
   </section>
 
@@ -205,7 +205,7 @@ D.groups.forEach((g, gi) => {
 function show(p) {
   const r = by[p.id], det = document.getElementById('det');
   let h = `<b>${p.id}</b> · ${ST[p.s]} · ห่างขอบ Transfer beam ${p.gap.toFixed(2)} ม.`;
-  if (r) h += `<br>${fd(r.date)} ${r.start || ''}${r.finish ? '–' + r.finish : ''} · ${r.depth != null ? 'เจาะได้ ' + r.depth.toFixed(2) + ' ม. (+' + (r.floor - r.depth).toFixed(3) + ' mRL)' : 'รออัปเดตความลึก'}${r.vol ? ' · คอนกรีต ' + r.vol + ' m³' : ''}<br>${r.obs || r.note || ''} ${r.pdf ? `· <a href="${r.pdf}?v=1796110642">ดูรายงาน</a>` : ''}`;
+  if (r) h += `<br>${fd(r.date)} ${r.start || ''}${r.finish ? '–' + r.finish : ''} · ${r.depth != null ? 'เจาะได้ ' + r.depth.toFixed(2) + ' ม. (+' + (r.floor - r.depth).toFixed(3) + ' mRL)' : 'รออัปเดตความลึก'}${r.vol ? ' · คอนกรีต ' + r.vol + ' m³' : ''}<br>${r.obs || r.note || ''} ${r.pdf ? `· <a href="${r.pdf}?v=1796110662">ดูรายงาน</a>` : ''}`;
   else if (p.s === 'pred') h += '<br>ยังไม่ตรวจ · ห่างขอบคาน ≤1.45 ม. หรืออยู่ช่วง TB8–TB9 · ควรแทงเหล็กตรวจก่อนตั้งเครื่อง';
   else h += '<br>ยังไม่ตรวจ · ห่างคานเกิน 1.45 ม. · แนะนำแทงเหล็กตรวจก่อนเจาะ';
   det.innerHTML = h;
@@ -220,7 +220,7 @@ document.getElementById('rows').innerHTML = D.recs.map(r => {
   const t = `${r.start || '-'}${r.finish ? '–' + r.finish : ''}${r.start2 ? `<br>${fd(r.date2)} ${r.start2}–${r.finish2}` : ''}`;
   const con = r.vol ? `${fd(r.pour_date)} ${r.pour_time}–${r.pour_end}<br>${r.vol} m³` : '-';
   const s = r.status === 'เทคอนกรีตแล้ว' ? 'done' : r.status === 'กำลังเจาะ' ? 'drilling' : 'stuck';
-  return `<tr><td class="num"><b>${r.pile}</b></td><td class="num">${fd(r.date)}</td><td class="num">${t}</td><td><span class="tag" style="--c:${SC[s]}">${r.status}</span></td><td class="num">${cas}</td><td class="num">${dep}</td><td>${r.obs || r.note || ''}</td><td class="num">${con}</td><td>${r.pdf ? `<a href="${r.pdf}?v=1796110642">ดูรายงาน</a>` : ''}</td></tr>`;
+  return `<tr><td class="num"><b>${r.pile}</b></td><td class="num">${fd(r.date)}</td><td class="num">${t}</td><td><span class="tag" style="--c:${SC[s]}">${r.status}</span></td><td class="num">${cas}</td><td class="num">${dep}</td><td>${r.obs || r.note || ''}</td><td class="num">${con}</td><td>${r.pdf ? `<a href="${r.pdf}?v=1796110662">ดูรายงาน</a>` : ''}</td></tr>`;
 }).join('');
 // probes
 document.getElementById('probes').innerHTML = D.probes.map(r => `<tr><td class="num"><b>${r.pile}</b></td><td class="num">${fd(r.date)} ${r.start || ''}</td><td><span class="tag" style="--c:${r.probe === 'stuck' ? 'var(--pstuck)' : 'var(--clear)'}">${r.probe === 'stuck' ? 'พบอุปสรรค' : 'ผ่าน เจาะได้'}</span></td><td class="num">${D.piles[+r.pile.slice(2) - 1].gap.toFixed(2)}</td><td>${r.obs}</td></tr>`).join('');
