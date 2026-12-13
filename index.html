@@ -17,6 +17,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--f-body);overflow:hid
 .chip{position:absolute;top:10px;left:max(12px,env(safe-area-inset-left,0px));background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;max-width:min(calc(100vw - 110px),420px);box-shadow:0 2px 10px rgba(0,0,0,.08)}
 .chip h1{font-size:15px;margin:0;font-weight:600;text-wrap:balance}
 .chip p{margin:2px 0 0;font-size:11.5px;color:var(--muted)}
+.views .tg{margin-top:6px}.views .tg:not(.on){opacity:.6}
 .views{position:absolute;top:10px;right:max(12px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:6px}
 button{font:600 12px var(--f-body);color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 10px;cursor:pointer}
 button:focus-visible,input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
@@ -56,6 +57,7 @@ label.ly input:not(:checked)~span.t{color:var(--muted);text-decoration:line-thro
     <button id="v3d" class="on">มุมเอียง</button>
     <button id="vtop">แปลน</button>
     <button id="vside">รูปตัด</button>
+    <button id="wtog" class="tg on" aria-pressed="true">ผนัง: เปิด</button>
   </div>
   <div id="info" hidden></div>
   <section id="sheet" class="closed">
@@ -1137,7 +1139,7 @@ const LAYERS = [
   ['piles', 'เข็มเจาะ Ø0.50 (สีตามสถานะ)', '#9aa5a0', true],
   ['beams', 'Transfer beam TB1–TB9', '#a89e8a', true],
   ['ftg', 'ฐานราก/ตอม่อ (ประมาณ)', '#7d735f', true],
-  ['op1', 'Opening Stage 1 · ตัดแล้ว 8/19 (จาง = ยังไม่ตัด)', '#ff3b30', true],
+  ['op1', 'Opening Stage 1 · ตัดแล้ว 10/19 (จาง = ยังไม่ตัด)', '#ff3b30', true],
   ['op2', 'Opening Stage 2 · ตัดแล้ว 1/14 (จาง = ยังไม่ตัด)', '#0a84d6', true],
   ['walls', 'ผนังรื้อถอน W1–W17', '#991c1f', true],
   ['cols', 'เสาอาคาร (ตามแบบ)', '#6e7471', true],
@@ -1203,7 +1205,7 @@ D.walls.forEach(w => {
       `${w.id} · ผนังรื้อถอน ยาว ${w.L} ม. สูง ${w.h} ม. (หนา 0.15 สมมติ)`);
   }
   const m = w.pts.reduce((a, p) => [a[0] + p[0] / w.pts.length, a[1] + p[1] / w.pts.length], [0, 0]);
-  label(w.id, W(m[0], LV.slab_top + w.h + 0.7, m[1]), 'lab', 0.9, '#991c1f');
+  label(w.id, W(m[0], LV.slab_top + w.h + 0.7, m[1]), 'walls', 0.9, '#991c1f');
 });
 // columns
 D.cols.forEach(c => prism(c.pts, LV.slab_top, LV.slab_top + 4, c.d ? mat('#6e7471') : mat('#b9bdbb', 0.4), c.d ? 'cols' : 'colx',
@@ -1235,6 +1237,12 @@ LAYERS.forEach(([k, t, c, on]) => {
 const sheet = document.getElementById('sheet'), tog = document.getElementById('tog');
 tog.onclick = () => { const c = sheet.classList.toggle('closed'); tog.textContent = c ? 'เปิด' : 'ปิด'; tog.setAttribute('aria-expanded', !c); };
 
+// wall toggle
+const wtog = document.getElementById('wtog');
+function setWalls(on) { groups.walls.visible = on; document.getElementById('ly-walls').checked = on; wtog.classList.toggle('on', on); wtog.setAttribute('aria-pressed', on); wtog.textContent = on ? 'ผนัง: เปิด' : 'ผนัง: ปิด'; }
+wtog.onclick = () => setWalls(!groups.walls.visible);
+document.getElementById('ly-walls').addEventListener('change', e => setWalls(e.target.checked));
+
 // views
 const VIEWS = {
   v3d: [[-42, 48, 82], [2, -2, 0]],
@@ -1243,7 +1251,7 @@ const VIEWS = {
 };
 function setView(k) {
   const [p, t] = VIEWS[k], f = cam.aspect < 1 ? Math.min(2.6, 1.25 / cam.aspect) : 1; cam.position.set(p[0] * f, p[1] * f, p[2] * f); ctl.target.set(...t); ctl.update();
-  document.querySelectorAll('.views button').forEach(b => b.classList.toggle('on', b.id === k));
+  document.querySelectorAll('.views button:not(.tg)').forEach(b => b.classList.toggle('on', b.id === k));
 }
 Object.keys(VIEWS).forEach(k => document.getElementById(k).onclick = () => setView(k));
 
