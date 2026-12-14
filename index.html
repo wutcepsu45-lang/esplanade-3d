@@ -17,7 +17,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--f-body);overflow:hid
 .chip{position:absolute;top:10px;left:max(12px,env(safe-area-inset-left,0px));background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;max-width:min(calc(100vw - 110px),420px);box-shadow:0 2px 10px rgba(0,0,0,.08)}
 .chip h1{font-size:15px;margin:0;font-weight:600;text-wrap:balance}
 .chip p{margin:2px 0 0;font-size:11.5px;color:var(--muted)}
-#pg{position:fixed;inset:0;z-index:50;background:rgba(20,26,24,.88);display:flex;flex-direction:column}#pg[hidden]{display:none}.pgbar{display:flex;gap:10px;align-items:center;padding:10px 14px;background:#fff;font:14px/1.3 system-ui,sans-serif}.pgbar b{flex:1}.pgbar a,.pgbar button{padding:6px 12px;border:1px solid #ccc;border-radius:8px;background:#fff;color:#17607F;text-decoration:none;font:inherit;cursor:pointer}.pgbody{flex:1;overflow:auto;-webkit-overflow-scrolling:touch}.pgbody img{display:block;width:100%;min-width:900px;background:#fff}
+.pgtab{padding:6px 12px;border:1px solid #ccc;border-radius:8px;background:#fff;color:#5c6964;font:inherit;cursor:pointer}.pgtab.on{background:#17607F;color:#fff;border-color:#17607F}.pgbody img[hidden]{display:none}#pg{position:fixed;inset:0;z-index:50;background:rgba(20,26,24,.88);display:flex;flex-direction:column}#pg[hidden]{display:none}.pgbar{display:flex;gap:10px;align-items:center;padding:10px 14px;background:#fff;font:14px/1.3 system-ui,sans-serif}.pgbar b{flex:1}.pgbar a,.pgbar button{padding:6px 12px;border:1px solid #ccc;border-radius:8px;background:#fff;color:#17607F;text-decoration:none;font:inherit;cursor:pointer}.pgbody{flex:1;overflow:auto;-webkit-overflow-scrolling:touch}.pgbody img{display:block;width:100%;min-width:900px;background:#fff}
 .views .tg{margin-top:6px}.views .tg:not(.on){opacity:.6}
 .views{position:absolute;top:10px;right:max(12px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:6px}
 button{font:600 12px var(--f-body);color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 10px;cursor:pointer}
@@ -62,7 +62,7 @@ label.ly input:not(:checked)~span.t{color:var(--muted);text-decoration:line-thro
     <button id="pgbtn" class="tg on">Progress สี</button>
   </div>
   <div id="info" hidden></div>
-  <div id="pg" hidden><div class="pgbar"><b>Progress Pile Wall · update 13.12.26</b><a href="progress/pile_wall.pdf?v=1797233963" target="_blank">PDF</a><button id="pgclose">ปิด</button></div><div class="pgbody"><img src="progress/pile_wall.jpg?v=1797233963" alt="Progress pile wall layout plan"></div></div>
+  <div id="pg" hidden><div class="pgbar"><button class="pgtab on" data-k="pw" data-pdf="progress/pile_wall.pdf?v=1797236849" data-t="Progress Pile Wall · update 13.12.26">Pile wall</button><button class="pgtab" data-k="cut" data-pdf="progress/cutting.pdf?v=1797236849" data-t="Progress Cutting slab Stage 1–2 · update 12.12.26">Cutting slab</button><b id="pgttl">Progress Pile Wall · update 13.12.26</b><a id="pgpdf" href="progress/pile_wall.pdf?v=1797236849" target="_blank">PDF</a><button id="pgclose">ปิด</button></div><div class="pgbody"><img data-k="pw" src="progress/pile_wall.jpg?v=1797236849" alt="Progress pile wall layout plan"><img data-k="cut" hidden src="progress/cutting.jpg?v=1797236849" alt="Progress cutting slab Stage 1 และ 2"></div></div>
   <section id="sheet" class="closed">
     <header><b>ชั้นข้อมูล</b><span class="hint">ลากหมุน · 2 นิ้วซูม/เลื่อน · แตะดูข้อมูล</span><button id="tog" aria-expanded="false">เปิด</button></header>
     <div id="legend"><span><i style="background:var(--stuck)"></i>ตอก Casing ติด 2</span><span><i style="background:#9b1c1c"></i>แทงเหล็กติด 5</span><span><i style="background:#f0961e"></i>คาดว่าจะติด 15</span><span><i style="background:var(--done)"></i>เทแล้ว 15</span><span><i style="background:#9aa5a0"></i>ยังไม่ตรวจ 63</span></div>
@@ -1245,6 +1245,7 @@ const pg = document.getElementById('pg');
 document.getElementById('pgbtn').onclick = () => { pg.hidden = false; };
 document.getElementById('pgclose').onclick = () => { pg.hidden = true; };
 addEventListener('keydown', e => { if (e.key === 'Escape') pg.hidden = true; });
+document.querySelectorAll('.pgtab').forEach(b => b.onclick = () => { document.querySelectorAll('.pgtab').forEach(x => x.classList.toggle('on', x === b)); document.querySelectorAll('.pgbody img').forEach(im => im.hidden = im.dataset.k !== b.dataset.k); const a = document.getElementById('pgpdf'); if (a) a.href = b.dataset.pdf; document.getElementById('pgttl').textContent = b.dataset.t; });
 
 // wall toggle
 const wtog = document.getElementById('wtog');
