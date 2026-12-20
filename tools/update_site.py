@@ -117,5 +117,6 @@ if A.artifact:
     s = re.sub(r'Progress Pile Wall · update \d{2}\.\d{2}\.\d{2}', 'Progress Pile Wall · update ' + upd, s)
     open(A.artifact, 'w').write(s); print('artifact patched: legend', k, 'image', n)
 
+subprocess.run([sys.executable, os.path.join(T, 'chart_patch.py'), os.path.join(R, 'index.html')] + ([A.artifact] if A.artifact else []), check=True)
 print('poured total', len(pj['pours']), '| this night', this)
 print('outputs in', OUTD)

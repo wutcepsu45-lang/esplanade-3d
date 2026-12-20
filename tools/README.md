@@ -11,3 +11,5 @@ Run from the repo root. Requires Python 3 (Pillow, matplotlib, numpy, pypdf, pla
 - `progress_sheet.py` – daily Progress Pile Wall sheet (blue = previous, red = this night)
 - `target90.py` – 90-day catch-up sheet, reads `pours.json`
 - Dates are the work-night date (a pour after midnight belongs to the previous night).
+
+- `chart_patch.py` – progress chart panel (กราฟ button) + D.pours in the 3D pages; update_site runs it
