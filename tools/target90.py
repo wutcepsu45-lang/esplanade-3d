@@ -36,10 +36,16 @@ ax.xaxis.set_major_locator(md.WeekdayLocator(byweekday=0)); ax.xaxis.set_major_f
 ax.grid(True,alpha=.35); ax.legend(loc='upper left',fontsize=13,framealpha=.95)
 fig.text(0.06,0.955,'แผนเร่งรัด 90 วัน : Curtain Pile Wall Esplanade',fontsize=24,weight='bold',color='#17607F')
 fig.text(0.06,0.925,'15/11/2026 – 12/02/2027 · 100 ต้น',fontsize=13,color='#444')
+# delay vs original 90-day plan
+def dly(acum,at):
+    pct=acum-ref[at]  # 100 piles total -> piles == %
+    reach=next((d for d in days if ref[d]>=acum-1e-9),days[0])
+    return pct,(at-reach).days if acum>0 else (at-days[0]).days+1
+PCT,DLY=dly(act,ASOF)
 # summary
 gap=act-refdd
-txt=(f"ณ {ASOF:%d/%m/%Y}\n\nเป้า 90 วัน  {TOT} ต้น\nทำได้  {act} ต้น\nขาด  {TOT-act} ต้น\n\nเสร็จ  {CUF:%d/%m/%Y}\n\nต้องเท\n{CR:.2f} ต้น/วัน\n≈ {CR*7:.0f} ต้น/สัปดาห์\n\nหยุด 29/12–03/01")
-fig.text(0.81,0.88,txt,fontsize=13,va='top',linespacing=1.4,bbox=dict(boxstyle='round,pad=0.7',fc='white',ec='#1F8A4C',lw=1.5))
+txt=(f"ณ {ASOF:%d/%m/%Y}\n\nเป้า 90 วัน  {TOT} ต้น\nทำได้  {act} ต้น\nขาด  {TOT-act} ต้น\n\nแผน {ref[ASOF]:.1f}%  ทำได้ {act}%\n% Delay  {PCT:+.1f}%\nDay Delay  {DLY} วัน\n\nเสร็จ  {CUF:%d/%m/%Y}\nต้องเท {CR:.2f} ต้น/วัน\n≈ {CR*7:.0f} ต้น/สัปดาห์\n\nหยุด 29/12–03/01")
+fig.text(0.81,0.88,txt,fontsize=13,va='top',linespacing=1.3,bbox=dict(boxstyle='round,pad=0.7',fc='white',ec='#1F8A4C',lw=1.5))
 # weekly table (Mon-based) covering 15/11..12/02
 W0=CU0-dt.timedelta(CU0.weekday()); wks=[];d=W0
 while d<=CUF: wks.append(d); d+=dt.timedelta(7)
@@ -54,21 +60,23 @@ for w in wks:
     else: tw=tc=''
     if w<DD:
         aw=sum(1 for p in pours if w<=p<=e); acum=sum(1 for p in pours if p<=e); a1,a2=str(aw),str(acum)
-        diff=f'{acum-rcum:+.0f}' if e<DD else f'{acum-ref[DD-dt.timedelta(1)]:+.0f}'
-    else: a1=a2=diff=''
-    cols.append([f"{w:%d/%m}\n–{e:%d/%m}",f'{rcum:.0f}',tw,tc,a1,a2,diff])
-labels=['สัปดาห์','เป้า 90 วัน สะสม','เป้าเร่งรัด /สัปดาห์','เป้าเร่งรัด สะสม','Actual /สัปดาห์','Actual สะสม','ขาด/เกิน (เทียบเป้า 90 วัน)']
-tx=fig.add_axes([0.06,0.05,0.88,0.28]); tx.axis('off')
+        at=e if e<DD else DD-dt.timedelta(1)
+        diff=f'{acum-ref[at]:+.0f}'; pc,dy=dly(acum,at); pdl=f'{pc:+.1f}%'; ddl=str(dy)
+    else: a1=a2=diff=pdl=ddl=''
+    cols.append([f"{w:%d/%m}\n–{e:%d/%m}",f'{rcum:.0f}',tw,tc,a1,a2,diff,pdl,ddl])
+labels=['สัปดาห์','เป้า 90 วัน สะสม','เป้าเร่งรัด /สัปดาห์','เป้าเร่งรัด สะสม','Actual /สัปดาห์','Actual สะสม','ขาด/เกิน (เทียบเป้า 90 วัน)','% Delay','Day Delay (วัน)']
+tx=fig.add_axes([0.06,0.02,0.88,0.31]); tx.axis('off')
 cell=[[lab]+[c[r] for c in cols] for r,lab in enumerate(labels)]
 t=tx.table(cellText=cell[1:],colLabels=cell[0],loc='upper left',cellLoc='center',colWidths=[0.17]+[0.83/len(cols)]*len(cols))
-t.auto_set_font_size(False); t.set_fontsize(11); t.scale(1,1.9)
+t.auto_set_font_size(False); t.set_fontsize(11); t.scale(1,1.65)
 cw=f"{DD-dt.timedelta(DD.weekday()):%d/%m}"
 for (r,cc),c in t.get_celld().items():
     if r==0: c.set_facecolor('#DCEBF2'); c.set_height(c.get_height()*1.5); c.set_text_props(weight='bold')
     if cc==0: c.set_text_props(weight='bold',ha='left'); c.set_facecolor('#DCEBF2' if r==0 else '#EEF2F4')
     if r in (2,3) and cc>0: c.set_text_props(color='#1F8A4C',weight='bold')
     if r in (4,5) and cc>0: c.set_text_props(color='#C05A00',weight='bold')
-    if r==6 and cc>0 and c.get_text().get_text().startswith('-'): c.set_text_props(color='#C2352B',weight='bold')
+    if r in (6,7) and cc>0 and c.get_text().get_text().startswith('-'): c.set_text_props(color='#C2352B',weight='bold')
+    if r==8 and cc>0 and c.get_text().get_text() not in ('','0'): c.set_text_props(color='#C2352B',weight='bold')
     if r==0 and cc>0 and cols[cc-1][0].startswith(cw): c.set_facecolor('#F6C9C4')
 for e in ('png','pdf'): fig.savefig(os.path.join(OUTD,f'Esplanade_PileWall_Target90_Subcon_{ASOF:%d%m%y}.{e}'),dpi=170 if e=='png' else None)
 print(R90,refdd,CR,[c[2] for c in cols],[c[3] for c in cols])

@@ -67,6 +67,7 @@ label.ly input:not(:checked)~span.t{color:var(--muted);text-decoration:line-thro
     <button id="wtog" class="tg on" aria-pressed="true">ผนัง: เปิด</button>
     <button id="pgbtn" class="tg on">Progress สี</button><button id="grbtn" class="tg on">กราฟ</button>
   </div>
+  
   <!--chart--><div id="gr" hidden><div id="grbox" role="dialog" aria-label="กราฟความคืบหน้า"><header><b>ความคืบหน้าเข็ม · แผนเร่งรัด 90 วัน</b><button id="grclose">ปิด</button></header>
 <div id="grstats"></div><svg id="grsvg" viewBox="0 0 900 400" role="img" aria-label="กราฟต้นสะสมเทียบแผน"></svg>
 <div id="grleg"><span><i style="background:#E8730C"></i>Actual</span><span><i style="background:#1F8A4C"></i>เป้าเร่งรัด</span><span><i style="background:repeating-linear-gradient(90deg,#7A8B99 0 5px,transparent 5px 9px)"></i>เป้า 90 วัน</span><span><i style="background:#2f6fd6;height:8px;vertical-align:0"></i>เทต่อวัน</span></div></div></div><!--/chart-->
@@ -1293,6 +1294,7 @@ function size() { const w = cv.clientWidth, h = cv.clientHeight; renderer.setSiz
 addEventListener('resize', size); size(); setView('v3d');
 (function loop() { ctl.update(); renderer.render(scene, cam); requestAnimationFrame(loop); })();
 </script>
+
 <!--chart--><script>
 (function(){
 const gr=document.getElementById('gr'),svg=document.getElementById('grsvg'),NS='http://www.w3.org/2000/svg';
@@ -1331,7 +1333,7 @@ function stats(){
   const mon=add(dd,-(((dd.getUTCDay()+6)%7))),sun=add(mon,6),wk=pd.filter(p=>p>=iso(mon)&&p<=iso(sun)).length;
   let tgt=0;cu.forEach(([d,v])=>{if(d<=sun)tgt=v});const need=Math.max(0,Math.round(tgt)-act);
   const box=(k,v)=>'<div><span>'+k+'</span><strong>'+v+'</strong></div>';
-  document.getElementById('grstats').innerHTML=box('เทแล้ว',act+'/100')+box('ต้องเท',cr.toFixed(2)+' ต้น/วัน')+box('สัปดาห์นี้ '+dm(mon)+'–'+dm(sun),wk+' ต้น')+box('ยังขาดถึง '+dm(sun),need+' ต้น')+box('ข้อมูลถึง',dm(asof));
+  document.getElementById('grstats').innerHTML=box('เทแล้ว',act+'/100')+box('ต้องเท',cr.toFixed(2)+' ต้น/วัน')+box('สัปดาห์นี้ '+dm(mon)+'–'+dm(sun),wk+' ต้น')+box('ยังขาดถึง '+dm(sun),need+' ต้น')+box('% Delay',(()=>{const i=Math.round((asof-d0)/DAY);return (act-ref[i]).toFixed(1)+'%'})())+box('Day Delay',(()=>{const i=Math.round((asof-d0)/DAY),r=ref.findIndex(v=>v>=act-1e-9);return (act?i-r:i+1)+' วัน'})())+box('ข้อมูลถึง',dm(asof));
 }
 document.getElementById('grbtn').onclick=()=>{stats();draw();gr.hidden=false};
 document.getElementById('grclose').onclick=()=>{gr.hidden=true};

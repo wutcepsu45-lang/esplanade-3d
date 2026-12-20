@@ -58,7 +58,7 @@ function stats(){
   const mon=add(dd,-(((dd.getUTCDay()+6)%7))),sun=add(mon,6),wk=pd.filter(p=>p>=iso(mon)&&p<=iso(sun)).length;
   let tgt=0;cu.forEach(([d,v])=>{if(d<=sun)tgt=v});const need=Math.max(0,Math.round(tgt)-act);
   const box=(k,v)=>'<div><span>'+k+'</span><strong>'+v+'</strong></div>';
-  document.getElementById('grstats').innerHTML=box('เทแล้ว',act+'/100')+box('ต้องเท',cr.toFixed(2)+' ต้น/วัน')+box('สัปดาห์นี้ '+dm(mon)+'–'+dm(sun),wk+' ต้น')+box('ยังขาดถึง '+dm(sun),need+' ต้น')+box('ข้อมูลถึง',dm(asof));
+  document.getElementById('grstats').innerHTML=box('เทแล้ว',act+'/100')+box('ต้องเท',cr.toFixed(2)+' ต้น/วัน')+box('สัปดาห์นี้ '+dm(mon)+'–'+dm(sun),wk+' ต้น')+box('ยังขาดถึง '+dm(sun),need+' ต้น')+box('% Delay',(()=>{const i=Math.round((asof-d0)/DAY);return (act-ref[i]).toFixed(1)+'%'})())+box('Day Delay',(()=>{const i=Math.round((asof-d0)/DAY),r=ref.findIndex(v=>v>=act-1e-9);return (act?i-r:i+1)+' วัน'})())+box('ข้อมูลถึง',dm(asof));
 }
 document.getElementById('grbtn').onclick=()=>{stats();draw();gr.hidden=false};
 document.getElementById('grclose').onclick=()=>{gr.hidden=true};
