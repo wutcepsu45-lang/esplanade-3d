@@ -21,8 +21,8 @@ cu={DD-dt.timedelta(1):act};c=act
 for d in wd: c+=CR*cap(d); cu[d]=c
 ad=[d for d in days if d<DD]; ac=[sum(1 for p in pours if p<=d) for d in ad]
 fig=plt.figure(figsize=(16.54,11.69)); ax=fig.add_axes([0.06,0.40,0.72,0.48])
-ax.plot(list(ref),list(ref.values()),color='#7A8B99',lw=2,ls='--',label='เป้า 90 วัน (เดิม)')
-ax.plot(list(cu),list(cu.values()),color='#1F8A4C',lw=3.5,label='เป้าเร่งรัด')
+ax.plot(list(ref),list(ref.values()),color='#7A8B99',lw=2,ls='--',label='แผนงาน 90 วัน (เดิม)')
+ax.plot(list(cu),list(cu.values()),color='#1F8A4C',lw=3.5,label='แผนงานเร่งรัด')
 ax.plot(ad,ac,color='#E8730C',lw=3.5,label='Actual')
 _pd=sorted(set(pours)); ax.scatter(_pd,[sum(1 for p in pours if p<=d) for d in _pd],color='#E8730C',s=20,zorder=5)
 ax.axvline(DD,color='#C2352B',ls='--',lw=1.3); ax.text(DD,103,f'{ASOF:%d/%m} ',color='#C2352B',fontsize=12,ha='right')
@@ -44,7 +44,7 @@ def dly(acum,at):
 PCT,DLY=dly(act,ASOF)
 # summary
 gap=act-refdd
-txt=(f"ณ {ASOF:%d/%m/%Y}\n\nเป้า 90 วัน  {TOT} ต้น\nทำได้  {act} ต้น\nขาด  {TOT-act} ต้น\n\nแผน {ref[ASOF]:.1f}%  ทำได้ {act}%\n% Delay  {PCT:+.1f}%\nDay Delay  {DLY} วัน\n\nเสร็จ  {CUF:%d/%m/%Y}\nต้องเท {CR:.2f} ต้น/วัน\n≈ {CR*7:.0f} ต้น/สัปดาห์\n\nหยุด 29/12–03/01")
+txt=(f"ณ {ASOF:%d/%m/%Y}\n\nแผนงาน 90 วัน  {TOT} ต้น\nทำได้  {act} ต้น\nขาด  {TOT-act} ต้น\n\nแผนงาน {ref[ASOF]:.1f}%  ทำได้ {act}%\n% Delay  {PCT:+.1f}%\nDay Delay  {DLY} วัน\n\nเสร็จ  {CUF:%d/%m/%Y}\nต้องเท {CR:.2f} ต้น/วัน\n≈ {CR*7:.0f} ต้น/สัปดาห์\n\nหยุด 29/12–03/01")
 fig.text(0.81,0.88,txt,fontsize=13,va='top',linespacing=1.3,bbox=dict(boxstyle='round,pad=0.7',fc='white',ec='#1F8A4C',lw=1.5))
 # weekly table (Mon-based) covering 15/11..12/02
 W0=CU0-dt.timedelta(CU0.weekday()); wks=[];d=W0
@@ -64,7 +64,7 @@ for w in wks:
         diff=f'{acum-ref[at]:+.0f}'; pc,dy=dly(acum,at); pdl=f'{pc:+.1f}%'; ddl=str(dy)
     else: a1=a2=diff=pdl=ddl=''
     cols.append([f"{w:%d/%m}\n–{e:%d/%m}",f'{rcum:.0f}',tw,tc,a1,a2,diff,pdl,ddl])
-labels=['สัปดาห์','เป้า 90 วัน สะสม','เป้าเร่งรัด /สัปดาห์','เป้าเร่งรัด สะสม','Actual /สัปดาห์','Actual สะสม','ขาด/เกิน (เทียบเป้า 90 วัน)','% Delay','Day Delay (วัน)']
+labels=['สัปดาห์','แผนงาน 90 วัน สะสม','แผนงานเร่งรัด /สัปดาห์','แผนงานเร่งรัด สะสม','Actual /สัปดาห์','Actual สะสม','ขาด/เกิน (เทียบแผนงาน 90 วัน)','% Delay','Day Delay (วัน)']
 tx=fig.add_axes([0.06,0.02,0.88,0.31]); tx.axis('off')
 cell=[[lab]+[c[r] for c in cols] for r,lab in enumerate(labels)]
 t=tx.table(cellText=cell[1:],colLabels=cell[0],loc='upper left',cellLoc='center',colWidths=[0.17]+[0.83/len(cols)]*len(cols))

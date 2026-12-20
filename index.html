@@ -68,9 +68,10 @@ label.ly input:not(:checked)~span.t{color:var(--muted);text-decoration:line-thro
     <button id="pgbtn" class="tg on">Progress สี</button><button id="grbtn" class="tg on">กราฟ</button>
   </div>
   
+  
   <!--chart--><div id="gr" hidden><div id="grbox" role="dialog" aria-label="กราฟความคืบหน้า"><header><b>ความคืบหน้าเข็ม · แผนเร่งรัด 90 วัน</b><button id="grclose">ปิด</button></header>
 <div id="grstats"></div><svg id="grsvg" viewBox="0 0 900 400" role="img" aria-label="กราฟต้นสะสมเทียบแผน"></svg>
-<div id="grleg"><span><i style="background:#E8730C"></i>Actual</span><span><i style="background:#1F8A4C"></i>เป้าเร่งรัด</span><span><i style="background:repeating-linear-gradient(90deg,#7A8B99 0 5px,transparent 5px 9px)"></i>เป้า 90 วัน</span><span><i style="background:#2f6fd6;height:8px;vertical-align:0"></i>เทต่อวัน</span></div></div></div><!--/chart-->
+<div id="grleg"><span><i style="background:#E8730C"></i>Actual</span><span><i style="background:#1F8A4C"></i>แผนงานเร่งรัด</span><span><i style="background:repeating-linear-gradient(90deg,#7A8B99 0 5px,transparent 5px 9px)"></i>แผนงาน 90 วัน</span><span><i style="background:#2f6fd6;height:8px;vertical-align:0"></i>เทต่อวัน</span></div></div></div><!--/chart-->
   <div id="info" hidden></div>
   <div id="pg" hidden><div class="pgbar"><button class="pgtab on" data-k="pw" data-pdf="progress/pile_wall.pdf?v=1797722873" data-t="Progress Pile Wall · update 19.12.26">Pile wall</button><button class="pgtab" data-k="cut" data-pdf="progress/cutting.pdf?v=1797478645" data-t="Progress Cutting slab Stage 1–2 · update 17.12.26">Cutting slab</button><b id="pgttl">Progress Pile Wall · update 19.12.26</b><a id="pgpdf" href="progress/pile_wall.pdf?v=1797722873" target="_blank">PDF</a><button id="pgclose">ปิด</button></div><div class="pgbody"><img data-k="pw" src="progress/pile_wall.jpg?v=1797722873" alt="Progress pile wall layout plan"><img data-k="cut" hidden src="progress/cutting.jpg?v=1797478645" alt="Progress cutting slab Stage 1 และ 2"></div></div>
   <section id="sheet" class="closed">
@@ -1294,6 +1295,7 @@ function size() { const w = cv.clientWidth, h = cv.clientHeight; renderer.setSiz
 addEventListener('resize', size); size(); setView('v3d');
 (function loop() { ctl.update(); renderer.render(scene, cam); requestAnimationFrame(loop); })();
 </script>
+
 
 <!--chart--><script>
 (function(){

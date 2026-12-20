@@ -18,7 +18,7 @@ CSS = """#gr{position:fixed;inset:0;z-index:50;background:rgba(20,26,24,.6);disp
 
 HTML = """<div id="gr" hidden><div id="grbox" role="dialog" aria-label="กราฟความคืบหน้า"><header><b>ความคืบหน้าเข็ม · แผนเร่งรัด 90 วัน</b><button id="grclose">ปิด</button></header>
 <div id="grstats"></div><svg id="grsvg" viewBox="0 0 900 400" role="img" aria-label="กราฟต้นสะสมเทียบแผน"></svg>
-<div id="grleg"><span><i style="background:#E8730C"></i>Actual</span><span><i style="background:#1F8A4C"></i>เป้าเร่งรัด</span><span><i style="background:repeating-linear-gradient(90deg,#7A8B99 0 5px,transparent 5px 9px)"></i>เป้า 90 วัน</span><span><i style="background:#2f6fd6;height:8px;vertical-align:0"></i>เทต่อวัน</span></div></div></div>"""
+<div id="grleg"><span><i style="background:#E8730C"></i>Actual</span><span><i style="background:#1F8A4C"></i>แผนงานเร่งรัด</span><span><i style="background:repeating-linear-gradient(90deg,#7A8B99 0 5px,transparent 5px 9px)"></i>แผนงาน 90 วัน</span><span><i style="background:#2f6fd6;height:8px;vertical-align:0"></i>เทต่อวัน</span></div></div></div>"""
 
 JS = r"""<script>
 (function(){
