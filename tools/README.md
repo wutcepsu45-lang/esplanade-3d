@@ -14,3 +14,4 @@ Run from the repo root. Requires Python 3 (Pillow, matplotlib, numpy, pypdf, pla
 
 - `chart_patch.py` – progress chart panel (กราฟ button) + D.pours in the 3D pages; update_site runs it
 - `adit_patch.py` – RS Adit pile wall progress in rs-adit.html: `python3 tools/adit_patch.py rs-adit.html P01-P14,P27-P31` (list = all poured)
+- `menu_patch.py` – +/- button to collapse the right-hand buttons (collapsed on phones)
