@@ -109,14 +109,15 @@ s = open(os.path.join(R, 'index.html')).read()
 s = re.sub(r'Progress Pile Wall · update \d{2}\.\d{2}\.\d{2}', 'Progress Pile Wall · update ' + upd, s)
 s = re.sub(r'(pile_wall\.(?:jpg|pdf))\?v=\d+', r'\1?v=' + V, s); open(os.path.join(R, 'index.html'), 'w').write(s)
 
-# 6 artifact
-if A.artifact:
-    s = open(A.artifact).read(); D, i, j = getD(s); set_status(D); s = putD(s, D, i, j); s, k, _ = legend(s, D); s = date(s)
-    w = 2600; sm = im.resize((w, int(im.height * w / im.width)), Image.LANCZOS); b = io.BytesIO(); sm.save(b, 'JPEG', quality=72)
+# 6 artifact + combined page (rs-adit.html, embeds the progress image)
+EMB = [f for f in [A.artifact, os.path.join(R, 'rs-adit.html')] if f and os.path.exists(f)]
+w = 2600; sm = im.resize((w, int(im.height * w / im.width)), Image.LANCZOS); b = io.BytesIO(); sm.save(b, 'JPEG', quality=72)
+for fpath in EMB:
+    s = open(fpath).read(); D, i, j = getD(s); set_status(D); s = putD(s, D, i, j); s, k, _ = legend(s, D); s = date(s)
     s, n = re.subn(r'(<img data-k="pw" src="data:image/jpeg;base64,)[^"]+"', lambda m: m.group(1) + base64.b64encode(b.getvalue()).decode() + '"', s)
     s = re.sub(r'Progress Pile Wall · update \d{2}\.\d{2}\.\d{2}', 'Progress Pile Wall · update ' + upd, s)
-    open(A.artifact, 'w').write(s); print('artifact patched: legend', k, 'image', n)
+    open(fpath, 'w').write(s); print('patched', os.path.basename(fpath), ': legend', k, 'image', n)
 
-subprocess.run([sys.executable, os.path.join(T, 'chart_patch.py'), os.path.join(R, 'index.html')] + ([A.artifact] if A.artifact else []), check=True)
+subprocess.run([sys.executable, os.path.join(T, 'chart_patch.py'), os.path.join(R, 'index.html')] + EMB, check=True)
 print('poured total', len(pj['pours']), '| this night', this)
 print('outputs in', OUTD)
