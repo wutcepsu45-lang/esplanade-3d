@@ -1,6 +1,7 @@
 <!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0;font-size:14px}[hidden]{display:none!important}</style><!--vmin--><style>.views.min>:not(#vmin){display:none!important}
 #vmin{font-weight:700;color:var(--accent);border-color:var(--accent)}
-@media (max-width:700px){.views{max-width:44vw}.views button{padding:6px 8px;font-size:11.5px}.views .tg{margin-top:2px!important}}</style><!--/vmin--><!--chart--><style>#gr{position:fixed;inset:0;z-index:50;background:rgba(20,26,24,.6);display:flex;align-items:center;justify-content:center;padding:12px}#gr[hidden]{display:none}
+#tog{min-width:40px;font-size:16px;line-height:1}
+@media (max-width:700px){#sheet.closed #legend,#sheet.closed .hint{display:none}#sheet.closed{left:auto;width:auto}#sheet.closed header{gap:10px}.views{max-width:44vw}.views button{padding:6px 8px;font-size:11.5px}.views .tg{margin-top:2px!important}}</style><!--/vmin--><!--chart--><style>#gr{position:fixed;inset:0;z-index:50;background:rgba(20,26,24,.6);display:flex;align-items:center;justify-content:center;padding:12px}#gr[hidden]{display:none}
 #grbox{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:12px;width:min(980px,100%);max-height:100%;overflow:auto;padding:14px 16px;box-shadow:0 8px 30px rgba(0,0,0,.25)}
 #grbox header{display:flex;align-items:center;gap:10px;margin-bottom:8px}#grbox header b{flex:1;font-size:15px}
 #grstats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}#grstats div{border:1px solid var(--line);border-radius:8px;padding:6px 10px;min-width:96px}
@@ -77,7 +78,7 @@ label.ly input:not(:checked)~span.t{color:var(--muted);text-decoration:line-thro
   <div id="info" hidden></div>
   <div id="pg" hidden><div class="pgbar"><button class="pgtab on" data-k="pw" data-pdf="progress/pile_wall.pdf?v=1797722873" data-t="Progress Pile Wall · update 19.12.26">Pile wall</button><button class="pgtab" data-k="cut" data-pdf="progress/cutting.pdf?v=1797478645" data-t="Progress Cutting slab Stage 1–2 · update 17.12.26">Cutting slab</button><b id="pgttl">Progress Pile Wall · update 19.12.26</b><a id="pgpdf" href="progress/pile_wall.pdf?v=1797722873" target="_blank">PDF</a><button id="pgclose">ปิด</button></div><div class="pgbody"><img data-k="pw" src="progress/pile_wall.jpg?v=1797722873" alt="Progress pile wall layout plan"><img data-k="cut" hidden src="progress/cutting.jpg?v=1797478645" alt="Progress cutting slab Stage 1 และ 2"></div></div>
   <section id="sheet" class="closed">
-    <header><b>ชั้นข้อมูล</b><span class="hint">ลากหมุน · 2 นิ้วซูม/เลื่อน · แตะดูข้อมูล</span><button id="tog" aria-expanded="false">เปิด</button></header>
+    <header><b>ชั้นข้อมูล</b><span class="hint">ลากหมุน · 2 นิ้วซูม/เลื่อน · แตะดูข้อมูล</span><button id="tog" aria-expanded="false" aria-label="เปิดหรือปิดชั้นข้อมูล">+</button></header>
     <div id="legend"><span><i style="background:var(--stuck)"></i>ตอก Casing ติด 2</span><span><i style="background:#9b1c1c"></i>แทงเหล็กติด 5</span><span><i style="background:#f0961e"></i>คาดว่าจะติด 11</span><span><i style="background:var(--done)"></i>เทแล้ว 27</span><span><i style="background:#9aa5a0"></i>ยังไม่ตรวจ 55</span></div>
     <div id="layers"></div>
   </section>
@@ -1251,7 +1252,7 @@ LAYERS.forEach(([k, t, c, on]) => {
   box.appendChild(l);
 });
 const sheet = document.getElementById('sheet'), tog = document.getElementById('tog');
-tog.onclick = () => { const c = sheet.classList.toggle('closed'); tog.textContent = c ? 'เปิด' : 'ปิด'; tog.setAttribute('aria-expanded', !c); };
+tog.onclick = () => { const c = sheet.classList.toggle('closed'); tog.textContent = c ? '+' : '−'; tog.setAttribute('aria-expanded', !c); };
 
 // progress sheet
 const pg = document.getElementById('pg');
