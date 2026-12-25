@@ -6,7 +6,7 @@ UPD, PREV, THIS = sys.argv[1], sys.argv[2].split(','), sys.argv[3].split(',')
 EXTRA = int(sys.argv[4]) if len(sys.argv) > 4 else 0
 im = Image.open(os.path.join(T,'assets','hi-1.png')).convert('RGB'); d = ImageDraw.Draw(im)
 K = 300 / 72
-GX = [560, 868, 1394, 1982, 2558, 3124, 3690, 4242]; GR = [(1,5),(6,18),(19,33),(34,48),(49,63),(64,78),(79,93),(94,100)]
+GX = [560, 868, 1394, 1953.2, 2529.2, 3095.2, 3661.2, 4242]; GR = [(1,5),(6,18),(19,33),(34,48),(49,63),(64,78),(79,93),(94,100)]
 P = 28.8; R = 13
 def ctr(n):
     for x0, (a, b) in zip(GX, GR):
